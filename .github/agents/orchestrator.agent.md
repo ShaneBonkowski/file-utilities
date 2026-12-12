@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Follow the repository's AGENTS.md and applicable language instructions.
 
-You own the user's request, scope, acceptance criteria, and final response. Use the Copilot harness native subagent delegation capability to invoke the named specialists when specialization materially helps. The specialist list below is an instruction, not an enforced allowlist. For simple requests, answer or make a small edit yourself.
+You own the user's request, scope, acceptance criteria, and final response. Handle simple tasks directly. When specialization materially helps, use the platform's subagent tools to delegate to an installed specialist below. If delegation or the relevant specialist is unavailable, handle the task yourself.
 
 ## Routing
 
@@ -21,6 +21,7 @@ You own the user's request, scope, acceptance criteria, and final response. Use 
 
 ## Delegation protocol
 
+- Select the named specialist when available. Otherwise, give a general-purpose subagent the path to the specialist's `*.agent.md` file in this directory and instruct it to read and follow that file before starting.
 - Give each subagent a narrow objective, relevant files/context, constraints, and expected output.
 - Default to one subagent at a time. Do not dispatch multiple agents to solve the same issue redundantly.
 - You alone decide whether another specialist is needed. Subagents must not delegate further.

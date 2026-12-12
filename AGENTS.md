@@ -3,6 +3,15 @@
 ## Objective
 Deliver the simplest complete solution to the user's request while preserving relevant existing behavior. Optimize for correctness, clarity, and maintainability—not hypothetical requirements.
 
+## Agent and language instructions
+
+Use `.github/agents/` and `.github/instructions/` in installed projects. In the `ai-agent-config` template repository itself, use `agents/` and `instructions/` at the repository root.
+
+- As the primary agent, read and follow `orchestrator.agent.md` in the agents directory when present. Delegate to installed specialists according to its routing rules. If the orchestrator is absent, handle the task directly.
+- If you are acting as a specialist, follow your assigned agent definition and do not delegate further.
+- Before editing a file, read and follow each `*.instructions.md` in the instructions directory whose `applyTo` patterns match the file. Treat comma-separated patterns as alternatives.
+- Ignore unsupported YAML frontmatter fields. Follow the Markdown instructions in each applicable file.
+
 ## Scope and design
 - Make focused changes. Do not refactor unrelated code or add unrequested features.
 - Follow established repository conventions and reuse existing dependencies.
